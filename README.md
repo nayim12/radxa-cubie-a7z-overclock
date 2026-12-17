@@ -136,3 +136,7 @@ More voltage did not help: it mostly made the cores hotter.
 - The results in `/var/lib/a7z-overclock` belong to one chip. Do not copy them to another board.
 - If you see errors later, use slower limits: `sudo a7z-overclock limits --load 2002 2392`
 - A kernel update may replace the stock kernel. The program only knows `6.6.98-8-aw2511`.
+
+## Licence
+
+[MIT](LICENSE): you may use, change and share this, also commercially, if you keep the licence text. There is no warranty.
