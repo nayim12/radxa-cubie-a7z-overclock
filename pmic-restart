@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs in the last moment before a reboot, after file systems are synced and read-only.
+# On this board a normal reboot leaves the AXP318W power chip switched off. Instead, arm the
+# chip's own watchdog in "restart" mode: when it expires (2 s) the chip power-cycles the board,
+# which is a clean cold start. Register 0x77: bit7 enable, bit6 clock, bits5:4 = 11 restart,
+# bit3 clear counter, bits2:0 timeout (1 = 2 s). Not used for shutdown.
+[ "$1" = reboot ] || exit 0
+[ -e /dev/i2c-13 ] || modprobe i2c-dev 2>/dev/null
+[ -e /dev/i2c-13 ] || exit 0
+[ "$(cat /sys/bus/i2c/devices/13-0036/name 2>/dev/null)" = axp8191 ] || exit 0
+sync
+/usr/sbin/i2cset -f -y 13 0x36 0x77 0x31 || exit 0
+/usr/sbin/i2cset -f -y 13 0x36 0x77 0xf9 || exit 0
+sleep 15
+# Still running: the watchdog did not fire. Switch it off again and let the normal reboot go on.
+/usr/sbin/i2cset -f -y 13 0x36 0x77 0x06
+exit 0
