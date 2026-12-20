@@ -137,6 +137,18 @@ More voltage did not help: it mostly made the cores hotter.
 - If you see errors later, use slower limits: `sudo a7z-overclock limits --load 2002 2392`
 - A kernel update may replace the stock kernel. The program only knows `6.6.98-8-aw2511`.
 
+## Android
+
+The same overclock is available for **Android 17** on the Cubie A7Z, in [a7z-android17](https://github.com/nayim12/a7z-android17). That build includes:
+- the same kernel clock patch (big cores up to 2418 MHz);
+- extra speed steps (small cores up to 2106 MHz), all at 1.15 V or less, locked by default.
+
+The preinstalled **A7Z Clock** app sets the limits, shows temperature and per-core load, keeps three editable profiles and has a 2- or 10-minute stability test.
+
+On the Android test board:
+- small 2002 / big 2392 MHz passed with all 8 cores loaded;
+- small 2106 MHz and big 2418 MHz gave wrong results within a minute.
+
 ## Licence
 
 [MIT](LICENSE): you may use, change and share this, also commercially, if you keep the licence text. There is no warranty.
