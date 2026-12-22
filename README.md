@@ -149,6 +149,10 @@ On the Android test board:
 - small 2002 / big 2392 MHz passed with all 8 cores loaded;
 - small 2106 MHz and big 2418 MHz gave wrong results within a minute.
 
+## Research scripts
+
+The scripts used to find these limits are in [`research`](research/README.md). They are not needed to overclock, and some of the early ones go above 1.15 V.
+
 ## Licence
 
 [MIT](LICENSE): you may use, change and share this, also commercially, if you keep the licence text. There is no warranty.
